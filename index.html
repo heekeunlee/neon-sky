@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a1a">
+<title>네온 스카이 ✈️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #0a0a1a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+    user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  #wrap {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  }
+  canvas {
+    display: block;
+    background: linear-gradient(180deg, #0a0a2e 0%, #16213e 60%, #0f3460 100%);
+    box-shadow: 0 0 60px rgba(0, 200, 255, 0.15);
+    touch-action: none;
+  }
+  /* 오버레이 UI */
+  .overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    color: #fff; background: rgba(5, 5, 20, 0.82); backdrop-filter: blur(4px);
+    z-index: 10; padding: 24px;
+  }
+  .hidden { display: none !important; }
+  .title {
+    font-size: clamp(34px, 11vw, 64px); font-weight: 800; letter-spacing: 2px;
+    color: #fff; text-shadow: 0 0 18px #00e5ff, 0 0 36px #00b3ff;
+    margin-bottom: 8px;
+  }
+  .sub { font-size: clamp(14px, 4vw, 18px); color: #8fd4ff; margin-bottom: 30px; line-height: 1.6; }
+  .btn {
+    font-size: clamp(18px, 5.5vw, 24px); font-weight: 700; color: #021018;
+    background: linear-gradient(135deg, #00e5ff, #00b3ff);
+    border: none; border-radius: 50px; padding: 16px 48px; cursor: pointer;
+    box-shadow: 0 0 24px rgba(0, 200, 255, 0.6); transition: transform .08s;
+  }
+  .btn:active { transform: scale(0.94); }
+  .big-score { font-size: clamp(44px, 14vw, 80px); font-weight: 800; color: #ffdd00; text-shadow: 0 0 20px #ff9900; margin: 6px 0; }
+  .label { font-size: clamp(13px, 3.6vw, 16px); color: #9aa7c0; letter-spacing: 1px; }
+  .best { font-size: clamp(15px, 4vw, 19px); color: #8fd4ff; margin-top: 14px; }
+  .newrec { font-size: clamp(15px, 4vw, 19px); color: #ff5fa2; font-weight: 700; margin-top: 8px; animation: blink 0.7s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0.35; } }
+  .hint { margin-top: 22px; font-size: clamp(12px, 3.4vw, 15px); color: #6b7794; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+
+  <!-- 시작 화면 -->
+  <div id="startScreen" class="overlay">
+    <div class="title">네온 스카이</div>
+    <div class="sub">✈️ 손가락으로 비행기를 움직여<br>적을 격추하세요!</div>
+    <button id="startBtn" class="btn">게임 시작 ▶</button>
+    <div class="hint">📱 화면을 드래그해 이동 · 자동 발사<br>💣 우측 하단 버튼으로 폭탄 사용</div>
+  </div>
+
+  <!-- 게임오버 화면 -->
+  <div id="overScreen" class="overlay hidden">
+    <div class="label">SCORE</div>
+    <div id="finalScore" class="big-score">0</div>
+    <div id="newRecord" class="newrec hidden">🏆 신기록 달성!</div>
+    <div id="bestScore" class="best">최고 점수: 0</div>
+    <button id="retryBtn" class="btn" style="margin-top:28px;">다시하기 ↺</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
